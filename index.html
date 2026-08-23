@@ -1,107 +1,666 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="author" content="xXMiloIceXx" />
-    <title>Landing Page | xXMiloIceXx</title>
-    <link rel="stylesheet" href="css/landingpage.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <meta name="author" content="Jason Ng (xXMiloIceXx)" />
+    <title>Jason Ng | 歡迎來到我的領域 (Welcome to My Realm)</title>
+    <meta name="description" content="Jason Ng (xXMiloIceXx) - AI Graduate @ MMU · Backend Crafter · Personal Anime Portal & Digital Space" />
 
-    <!-- favicon -->
+    <!-- Font Awesome -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        anime: {
+                            pink: '#f472b6',
+                            rose: '#fb7185',
+                            cyan: '#38bdf8',
+                            purple: '#a855f7',
+                            violet: '#8b5cf6',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        anime: ['"M PLUS Rounded 1c"', 'Outfit', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        heading: ['Saira Extra Condensed', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
+
+    <style>
+        /* Glassmorphism and screen frame styling */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.6);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .anime-glow-avatar {
+            box-shadow: 0 0 25px rgba(244, 114, 182, 0.4), 0 0 50px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Computer Monitor Frame Styling */
+        .monitor-frame {
+            border: 12px solid #1e293b;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.25);
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .monitor-frame {
+                border-width: 6px;
+                border-radius: 20px;
+            }
+        }
+
+        .monitor-stand {
+            width: 140px;
+            height: 18px;
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            margin: 0 auto;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .monitor-base {
+            width: 220px;
+            height: 8px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            margin: 0 auto;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Canvas particles */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
 </head>
 
-<body>
-    <!-- Wear sunglasses for our background 爱丽丝的眼镜 -->
-    <div class="blur"></div>
+<body class="h-full bg-slate-950 text-slate-100 font-sans antialiased relative overflow-x-hidden selection:bg-anime-pink selection:text-white flex flex-col justify-between min-h-screen">
 
-    <div class="container-fluid">
-        <div class="card col-md-6 offset-md-3">
-            <div class="row">
-                <div class="center mt-5">
-                    <img class="logo" src="img/profile.jpg" width="200px" height="200px" alt="My Profile"
-                        draggable="false">
+    <!-- Ambient Outer Background (Blurred Atmosphere) -->
+    <div id="ambientBackdrop" class="fixed inset-0 z-0 bg-cover bg-center filter blur-3xl opacity-50 scale-110 pointer-events-none transition-all duration-1000"></div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-b from-slate-950/80 via-slate-950/90 to-slate-950 pointer-events-none"></div>
+
+    <!-- Floating Canvas Particles (Sakura & Stardust) -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Top Action Bar -->
+    <header class="relative z-20 w-full px-6 py-4 flex items-center justify-between">
+        <!-- Status Tag -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-semibold text-emerald-300 border border-emerald-500/30 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>🟢 Status: Online & Exploring</span>
+        </div>
+
+        <!-- Quick Controls -->
+        <div class="flex items-center gap-2">
+            <!-- Wallpaper Switcher Button -->
+            <button id="switchBgBtn" class="glass-btn px-4 py-1.5 rounded-full text-xs font-semibold text-anime-pink hover:text-white flex items-center gap-2 cursor-pointer shadow-lg" title="即時從 API 獲取新動漫桌布 (Fetch New Live Anime Wallpaper)">
+                <i class="fas fa-dice text-sm"></i>
+                <span>換桌布 / New Wallpaper</span>
+            </button>
+
+            <!-- API Indicator Capsule -->
+            <div class="glass-panel px-3 py-1.5 rounded-full text-xs text-brand-300 flex items-center gap-1.5">
+                <i class="fas fa-satellite-dish text-anime-cyan animate-pulse"></i>
+                <span class="hidden sm:inline font-mono">Live API Feed</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Central Anime Cyber Computer Workstation -->
+    <main class="relative z-20 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 my-auto flex flex-col items-center">
+
+        <!-- Computer Monitor Shell -->
+        <div class="w-full monitor-frame bg-slate-950 overflow-hidden relative">
+
+            <!-- Top Monitor Window Bar -->
+            <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between select-none">
+                <div class="flex items-center space-x-2">
+                    <div class="w-3 h-3 rounded-full bg-rose-500 hover:opacity-80 transition cursor-pointer"></div>
+                    <div class="w-3 h-3 rounded-full bg-amber-500 hover:opacity-80 transition cursor-pointer"></div>
+                    <div class="w-3 h-3 rounded-full bg-emerald-500 hover:opacity-80 transition cursor-pointer"></div>
+                    <span class="text-xs font-mono text-slate-400 ml-2 hidden sm:inline"><i class="fas fa-terminal text-brand-400 mr-1"></i> xXMiloIceXx-Station :: Live Anime Desktop</span>
                 </div>
-                <div class="mt-2">
-                    <div class="text-center text-white name">xXMiloIceXx</div>
-                    <div class="text-center text-light welcome">歡迎來到我的領域</div>
-                    <div class="text-center text-light welcome">Welcome To My Area</div>
+                <div class="flex items-center gap-2 text-[11px] font-mono text-slate-400">
+                    <span id="wallpaperSourceTag" class="px-2 py-0.5 rounded bg-slate-800 text-anime-cyan">API: Waifu.im</span>
+                    <span class="text-slate-600">|</span>
+                    <span class="text-emerald-400"><i class="fas fa-wifi text-[10px]"></i> Active</span>
+                </div>
+            </div>
 
-                    <hr class="custom-hr">
+            <!-- Computer Screen Content with Dual-Layer Wallpaper inside -->
+            <div class="relative w-full min-h-[520px] p-6 sm:p-10 flex flex-col items-center justify-center overflow-hidden">
 
-                    <div class="row text-center center">
-                        <a href="pages/introduce.html" class="btn btn-nice">
-                            <div>
-                                自我介紹
+                <!-- Inside Screen: Dual-Layer Hardware-Accelerated Dynamic Wallpaper -->
+                <div id="screenBg1" class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out brightness-[0.72] contrast-[1.05]" style="opacity: 0;"></div>
+                <div id="screenBg2" class="absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out brightness-[0.72] contrast-[1.05]" style="opacity: 0;"></div>
+
+                <!-- Top-Right Initial Loading Pill (Unobtrusive & Cute in the Upper Right whitespace) -->
+                <div id="initialScreenLoader" class="absolute top-4 right-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-anime-pink/40 text-xs text-anime-pink shadow-lg backdrop-blur-md transition-all duration-700 pointer-events-none">
+                    <div class="relative flex items-center justify-center w-4 h-4">
+                        <div class="w-4 h-4 rounded-full border-2 border-anime-pink/30 border-t-anime-pink animate-spin"></div>
+                    </div>
+                    <span class="font-anime font-medium">🌸 載入桌布中 ( ˶•̀ᴗ•́˶)...</span>
+                </div>
+
+                <!-- Subtle Inner Vignette Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/60 to-slate-950/80 pointer-events-none"></div>
+
+                <!-- Foreground Content on the Screen -->
+                <div class="relative z-10 w-full flex flex-col items-center text-center">
+
+                    <!-- Glowing Avatar with Level Tag -->
+                    <div class="relative mb-4 group">
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-anime-pink via-anime-cyan to-anime-purple rounded-full blur-md opacity-80 group-hover:opacity-100 transition duration-500"></div>
+                        <img src="img/profile.jpg" alt="Jason Ng Avatar" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-slate-900 object-cover anime-glow-avatar transform group-hover:scale-105 transition duration-300" draggable="false">
+
+                        <!-- Level Badge -->
+                        <div class="absolute -bottom-2 -right-1 bg-gradient-to-r from-anime-pink to-anime-rose text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border-2 border-slate-900 shadow-md flex items-center gap-1">
+                            <i class="fas fa-crown text-anime-gold text-[10px]"></i> First-Class
+                        </div>
+                    </div>
+
+                    <!-- Titles & Dual Language Heading -->
+                    <h1 class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-white mb-1 drop-shadow-md">
+                        xXMiloIceXx <span class="text-transparent bg-clip-text bg-gradient-to-r from-anime-cyan via-sky-300 to-anime-pink font-sans text-2xl sm:text-3xl font-bold">(Jason Ng)</span>
+                    </h1>
+
+                    <!-- Japanese / Anime Tagline -->
+                    <div class="font-anime text-base sm:text-lg font-bold text-anime-pink tracking-wide mb-1 flex items-center gap-2 drop-shadow">
+                        <span>✨ 歡迎來到我的領域</span>
+                        <span class="text-slate-500">·</span>
+                        <span class="text-slate-200 font-sans text-sm sm:text-base font-medium">Welcome To My Area</span>
+                    </div>
+
+                    <!-- Dynamic Typewriter Subtitle -->
+                    <div class="h-8 flex items-center justify-center mb-5">
+                        <p id="typewriterText" class="font-mono text-xs sm:text-sm text-anime-cyan font-medium bg-slate-950/70 px-3 py-1 rounded-full border border-slate-800/80 shadow"></p>
+                    </div>
+
+                    <!-- 6 Interactive Command Tiles (Anime Screen Edition) -->
+                    <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left max-w-3xl">
+
+                        <!-- Tile 1: Introduce Myself -->
+                        <a href="pages/introduce.html" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-anime-pink/20 text-anime-pink border border-anime-pink/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-anime-pink group-hover:text-white transition duration-300 shrink-0">
+                                <i class="fas fa-user-astronaut"></i>
                             </div>
                             <div>
-                                Introduce Myself
+                                <div class="font-bold text-white group-hover:text-anime-pink transition text-sm">自我介紹</div>
+                                <div class="text-[11px] text-slate-300 font-medium">Introduce Myself · 経歴</div>
                             </div>
                         </a>
-                        <a href="#" class="btn btn-nice">
-                            <div>
-                                自家倉庫
+
+                        <!-- Tile 2: Projects Showcase -->
+                        <a href="pages/introduce.html#projects" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-anime-cyan/20 text-anime-cyan border border-anime-cyan/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-anime-cyan group-hover:text-slate-900 transition duration-300 shrink-0">
+                                <i class="fas fa-layer-group"></i>
                             </div>
                             <div>
-                                My Respository
-                            </div>
-                        </a>
-                        <a href="#" class="btn btn-nice">
-                            <div>
-                                正在降臨中
-                            </div>
-                            <div>
-                                Coming soon
+                                <div class="font-bold text-white group-hover:text-anime-cyan transition text-sm">精選專案</div>
+                                <div class="text-[11px] text-slate-300 font-medium">Featured Projects · 開発</div>
                             </div>
                         </a>
-                        <a href="#" class="btn btn-nice">
-                            <div>
-                                正在降臨中
+
+                        <!-- Tile 3: GitHub Repos -->
+                        <a href="https://github.com/xXMiloIceXx" target="_blank" rel="noopener noreferrer" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition duration-300 shrink-0">
+                                <i class="fab fa-github"></i>
                             </div>
                             <div>
-                                Coming soon
-                            </div>
-                        </a>
-                        <a href="#" class="btn btn-nice">
-                            <div>
-                                正在降臨中
-                            </div>
-                            <div>
-                                Coming soon
+                                <div class="font-bold text-white group-hover:text-purple-300 transition text-sm">自家倉庫</div>
+                                <div class="text-[11px] text-slate-300 font-medium">My Repositories · GitHub</div>
                             </div>
                         </a>
-                        <a href="#" class="btn btn-nice">
-                            <div>
-                                正在降臨中
+
+                        <!-- Tile 4: Tech & Tools -->
+                        <a href="pages/introduce.html#skills" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-anime-gold/20 text-anime-gold border border-anime-gold/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-anime-gold group-hover:text-slate-900 transition duration-300 shrink-0">
+                                <i class="fas fa-laptop-code"></i>
                             </div>
                             <div>
-                                Coming soon
+                                <div class="font-bold text-white group-hover:text-anime-gold transition text-sm">技術領域</div>
+                                <div class="text-[11px] text-slate-300 font-medium">Tech & Tools · スキル</div>
                             </div>
+                        </a>
+
+                        <!-- Tile 5: Philosophy & Vision -->
+                        <a href="pages/introduce.html#philosophy" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition duration-300 shrink-0">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white group-hover:text-emerald-300 transition text-sm">核心理念</div>
+                                <div class="text-[11px] text-slate-300 font-medium">What Drives Me · 理念</div>
+                            </div>
+                        </a>
+
+                        <!-- Tile 6: Connect / Contact -->
+                        <a href="https://www.linkedin.com/in/jia-sheng-ng-4ab3852b1/" target="_blank" rel="noopener noreferrer" class="glass-btn p-3.5 rounded-2xl flex items-center gap-3 group">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center justify-center text-lg group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition duration-300 shrink-0">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white group-hover:text-blue-300 transition text-sm">聯絡交流</div>
+                                <div class="text-[11px] text-slate-300 font-medium">Get in Touch · 連絡先</div>
+                            </div>
+                        </a>
+
+                    </div>
+
+                    <!-- Social Links Ribbon -->
+                    <div class="flex items-center gap-2.5 mt-6">
+                        <a href="https://github.com/xXMiloIceXx" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 hover:scale-110 transition shadow" title="GitHub">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/jia-sheng-ng-4ab3852b1/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-blue-600 hover:scale-110 transition shadow" title="LinkedIn">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="mailto:miloice610@gmail.com" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-anime-pink hover:scale-110 transition shadow" title="Email">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@miloice4634" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-red-600 hover:scale-110 transition shadow" title="YouTube">
+                            <i class="fab fa-youtube text-sm"></i>
+                        </a>
+                        <a href="https://www.twitch.tv/milo_ice" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:bg-purple-600 hover:scale-110 transition shadow" title="Twitch">
+                            <i class="fab fa-twitch text-sm"></i>
                         </a>
                     </div>
+
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="row">
-            <div class="col-4"></div>
-            <div class="col-4 text-center">
-                Copyright &copy; 2023 - 2610 Just Kidding
             </div>
 
-            <!-- Clock -->
-            <div class="col-4 text-right glow" id="Clock">00:00:00</div>
         </div>
-        <script src=js/clock.js></script>
+
+        <!-- Monitor Stand & Base on Desktop -->
+        <div class="hidden sm:block">
+            <div class="monitor-stand"></div>
+            <div class="monitor-base"></div>
+        </div>
+
+    </main>
+
+    <!-- Futuristic Anime Glass Footer HUD -->
+    <footer class="relative z-20 w-full px-6 py-3">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 glass-panel rounded-2xl px-5 py-2.5 border border-white/10">
+            <!-- Left copyright (Fun joke state preserved) -->
+            <div class="flex items-center gap-1.5">
+                <span class="text-slate-300">Copyright &copy; 2023 - 2610 Just Kidding 😆</span>
+                <span class="text-slate-500">|</span>
+                <span class="text-slate-300">Made with <i class="fas fa-heart text-anime-pink"></i> by <strong>Jia Sheng</strong></span>
+            </div>
+
+            <!-- Right Digital Clock Capsule -->
+            <div class="flex items-center gap-2 font-mono font-semibold text-anime-cyan bg-slate-900/80 px-3.5 py-1 rounded-full border border-slate-800" id="Clock">
+                <i class="fas fa-clock text-xs text-anime-pink animate-pulse"></i>
+                <span id="clockTime">00:00:00 AM</span>
+                <span class="text-slate-600">·</span>
+                <span id="clockDate" class="text-slate-300">MYT (UTC+8)</span>
+            </div>
+        </div>
     </footer>
+
+    <!-- Interactive Scripts: Typewriter, Pure Live API Engine, Monitor Crossfade, & Clock -->
+    <script>
+        // 1. Anime Typewriter Phrases
+        const phrases = [
+            "AI Graduate @ MMU (First-Class Honours) 🎓",
+            "AI Explorer & Backend Crafter ⚙️",
+            "Turning Intelligent Ideas into Real Software 🚀",
+            "Always be building, always be exploring ✨",
+            "歡迎來到我的領域 · Welcome to my digital space 🌸"
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typeElem = document.getElementById('typewriterText');
+
+        function typeLoop() {
+            const currentPhrase = phrases[phraseIdx];
+            if (isDeleting) {
+                typeElem.textContent = currentPhrase.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typeElem.textContent = currentPhrase.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let typeSpeed = isDeleting ? 25 : 55;
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                typeSpeed = 2200;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typeSpeed = 350;
+            }
+
+            setTimeout(typeLoop, typeSpeed);
+        }
+        typeLoop();
+
+        // 2. Pure Live Anime API Engine with Multi-Source Fallbacks
+        const screenBg1 = document.getElementById('screenBg1');
+        const screenBg2 = document.getElementById('screenBg2');
+        const ambientBackdrop = document.getElementById('ambientBackdrop');
+        const sourceTag = document.getElementById('wallpaperSourceTag');
+
+        let activeScreen = screenBg1;
+        let inactiveScreen = screenBg2;
+        let isSwitching = false;
+        let nextPreloadedUrl = "";
+        let nextSourceName = "Waifu.im";
+
+        const switchBtn = document.getElementById('switchBgBtn');
+        const diceIcon = switchBtn.querySelector('i');
+
+        // Fetch directly from live Anime APIs (Waifu.im, Pic.re, Nekos.best, Waifu.pics)
+        async function fetchLiveAnimeArtwork() {
+            // Source 1: Waifu.im (16:9 Landscape)
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3500);
+                const res = await fetch(`https://api.waifu.im/search?is_nsfw=false&orientation=LANDSCAPE&t=${Date.now()}`, {
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.images && data.images.length > 0 && data.images[0].url) {
+                        return { url: data.images[0].url, source: "API: Waifu.im" };
+                    }
+                }
+            } catch (e) {}
+
+            // Source 2: Pic.re Direct Stream
+            try {
+                const randomUrl = `https://pic.re/image?t=${Date.now()}_${Math.floor(Math.random() * 1000000)}`;
+                return { url: randomUrl, source: "API: Pic.re" };
+            } catch (e) {}
+
+            // Source 3: Nekos.best API
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3000);
+                const res = await fetch('https://nekos.best/api/v2/neko', { signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.results && data.results.length > 0 && data.results[0].url) {
+                        return { url: data.results[0].url, source: "API: Nekos.best" };
+                    }
+                }
+            } catch (e) {}
+
+            return { url: "https://pic.re/image", source: "API: Live Stream" };
+        }
+
+        // Preload next image into inactive layer ahead of time
+        async function prepareNextLiveWallpaper() {
+            const result = await fetchLiveAnimeArtwork();
+            nextPreloadedUrl = result.url;
+            nextSourceName = result.source;
+
+            const preloader = new Image();
+            preloader.onload = () => {
+                inactiveScreen.style.backgroundImage = `url('${nextPreloadedUrl}')`;
+            };
+            preloader.onerror = () => {
+                // If specific image fails, fetch fallback
+                inactiveScreen.style.backgroundImage = `url('https://pic.re/image?t=${Date.now()}')`;
+            };
+            preloader.src = nextPreloadedUrl;
+        }
+
+        // Initialize first live wallpaper (Smooth fade-in only when 100% downloaded & decoded)
+        (async function initLiveWallpapers() {
+            const initialLoader = document.getElementById('initialScreenLoader');
+            try {
+                const initial = await fetchLiveAnimeArtwork();
+
+                const firstImg = new Image();
+                firstImg.onload = () => {
+                    screenBg1.style.backgroundImage = `url('${initial.url}')`;
+                    ambientBackdrop.style.backgroundImage = `url('${initial.url}')`;
+                    sourceTag.textContent = initial.source;
+
+                    // Butter-smooth fade-in of the wallpaper and ambient backdrop
+                    screenBg1.style.opacity = '1';
+                    ambientBackdrop.style.opacity = '0.5';
+
+                    // Smoothly fade out and remove initial loader
+                    if (initialLoader) {
+                        initialLoader.style.opacity = '0';
+                        setTimeout(() => {
+                            initialLoader.style.display = 'none';
+                            initialLoader.remove();
+                        }, 700);
+                    }
+
+                    // Start preloading the second artwork in background for subsequent zero-delay switches
+                    prepareNextLiveWallpaper();
+                };
+
+                firstImg.onerror = () => {
+                    const fallbackUrl = 'https://pic.re/image';
+                    screenBg1.style.backgroundImage = `url('${fallbackUrl}')`;
+                    ambientBackdrop.style.backgroundImage = `url('${fallbackUrl}')`;
+                    screenBg1.style.opacity = '1';
+                    ambientBackdrop.style.opacity = '0.5';
+
+                    if (initialLoader) {
+                        initialLoader.style.opacity = '0';
+                        setTimeout(() => initialLoader.remove(), 700);
+                    }
+                    prepareNextLiveWallpaper();
+                };
+
+                firstImg.src = initial.url;
+            } catch (err) {
+                if (initialLoader) initialLoader.remove();
+                prepareNextLiveWallpaper();
+            }
+        })();
+
+        // Auto-rotate live wallpaper gently every 35 seconds
+        let autoRotateTimer = setInterval(() => {
+            if (!document.hidden) {
+                switchWallpaper();
+            }
+        }, 35000);
+
+        function resetAutoRotateTimer() {
+            clearInterval(autoRotateTimer);
+            autoRotateTimer = setInterval(() => {
+                if (!document.hidden) {
+                    switchWallpaper();
+                }
+            }, 35000);
+        }
+
+        // Trigger smooth instant switch
+        async function switchWallpaper() {
+            if (isSwitching) return;
+            isSwitching = true;
+
+            // Spin dice icon
+            diceIcon.classList.add('fa-spin');
+            switchBtn.classList.add('scale-95', 'opacity-80');
+
+            // Apply preloaded image with crossfade
+            inactiveScreen.style.opacity = '1';
+            activeScreen.style.opacity = '0';
+
+            // Also update the ambient blurred backdrop behind the monitor
+            if (nextPreloadedUrl) {
+                ambientBackdrop.style.backgroundImage = `url('${nextPreloadedUrl}')`;
+                sourceTag.textContent = nextSourceName;
+            }
+
+            // Swap layer references
+            const temp = activeScreen;
+            activeScreen = inactiveScreen;
+            inactiveScreen = temp;
+
+            // Immediately start prefetching the next artwork from live API
+            await prepareNextLiveWallpaper();
+
+            setTimeout(() => {
+                diceIcon.classList.remove('fa-spin');
+                switchBtn.classList.remove('scale-95', 'opacity-80');
+                isSwitching = false;
+            }, 600);
+        }
+
+        switchBtn.addEventListener('click', () => {
+            resetAutoRotateTimer();
+            switchWallpaper();
+        });
+
+        // 3. Live Digital Clock (MYT format)
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const strHours = hours < 10 ? '0' + hours : hours;
+            const strMins = minutes < 10 ? '0' + minutes : minutes;
+            const strSecs = seconds < 10 ? '0' + seconds : seconds;
+
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const dayName = days[now.getDay()];
+            const dayNum = now.getDate();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthName = months[now.getMonth()];
+
+            document.getElementById('clockTime').textContent = `${strHours}:${strMins}:${strSecs} ${ampm}`;
+            document.getElementById('clockDate').textContent = `${dayName}, ${dayNum} ${monthName}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 4. Smooth 60FPS Sakura Petals & Stardust Particle Canvas
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 26;
+
+        class SakuraPetal {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -15;
+                this.size = Math.random() * 4 + 3;
+                this.speedX = Math.random() * 1.2 - 0.4;
+                this.speedY = Math.random() * 1.0 + 0.6;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() * 1.5 - 0.75);
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.isPink = Math.random() > 0.35;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > height + 20 || this.x > width + 20 || this.x < -20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.isPink 
+                    ? `rgba(244, 114, 182, ${this.opacity})` 
+                    : `rgba(56, 189, 248, ${this.opacity * 0.7})`;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new SakuraPetal());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        requestAnimationFrame(animateParticles);
+    </script>
 </body>
+
+</html>
