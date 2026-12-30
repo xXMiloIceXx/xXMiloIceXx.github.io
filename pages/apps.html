@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="author" content="Jason Ng (xXMiloIceXx)" />
+    <title>My Apps | Jason Ng (xXMiloIceXx)</title>
+    <meta name="description" content="Android and mobile apps built by Jason Ng (xXMiloIceXx), including AC Remote (11-brand offline IR remote) and Split Buddy, with official Google Play privacy policies." />
+
+    <!-- Font Awesome -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS v3 Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        anime: {
+                            pink: '#f472b6',
+                            rose: '#fb7185',
+                            cyan: '#38bdf8',
+                            purple: '#a855f7',
+                            violet: '#8b5cf6',
+                            gold: '#fbbf24',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        heading: ['Saira Extra Condensed', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 44px -14px rgba(56, 189, 248, 0.18);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased flex flex-col justify-between selection:bg-anime-cyan selection:text-slate-950 relative overflow-x-clip">
+
+    <!-- Subtle Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-4 text-sm">
+                <a href="introduce.html#projects" class="inline-flex items-center gap-2 font-medium text-slate-300 hover:text-anime-cyan transition">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                    <span>Profile &amp; Projects</span>
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="../index.html" class="text-slate-400 hover:text-white transition">Main Hub</a>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+                <i class="fas fa-mobile-screen-button text-anime-cyan"></i>
+                <span>Jason Ng <span class="text-slate-600">/</span> xXMiloIceXx</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 flex-1">
+
+        <!-- Hero -->
+        <div class="mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-mono text-anime-cyan mb-4 border border-sky-500/30">
+                <i class="fab fa-android"></i>
+                <span>Mobile Apps &amp; Google Play Releases</span>
+            </div>
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-3">
+                My Apps
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Standalone Android apps designed and built by <strong class="text-white">Jason Ng (xXMiloIceXx)</strong>. Browse app highlights, release status, and official Google Play privacy policies in one place.
+            </p>
+        </div>
+
+        <!-- Apps Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- App 1: AC Remote -->
+            <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-anime-cyan border border-sky-500/30 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 inline-flex items-center gap-1.5">
+                            <i class="fab fa-google-play text-[10px]"></i>
+                            <span>Android &middot; Google Play</span>
+                        </span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-white mb-1">AC Remote</h2>
+                    <p class="text-xs font-mono text-slate-400 mb-4">com.xxjsxx.acremote</p>
+
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-sky-300 border border-slate-700">Flutter</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-slate-200 border border-slate-700">Android IR</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-sky-500/15 text-anime-cyan border border-sky-500/30">11 AC Brands</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">中文 / BM / EN</span>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                        Offline universal infrared air conditioner remote supporting <strong class="text-white">11 major brands</strong> (Panasonic, Daikin, Mitsubishi, Midea, Gree, LG, Haier, Samsung, Sharp, Hitachi, and TCL) with dual-engine Pronto Hex &amp; Raw IR transmission, an interactive Auto-Match Wizard, independent per-brand state &amp; custom room labels, trilingual UI (中文 / Bahasa Melayu / English), and an optional Lifetime Pro upgrade via Google Play Billing.
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-emerald-400 mt-0.5 shrink-0"></i>
+                            <span>11 supported AC brands driven via native Android <code class="text-anime-cyan font-mono">ConsumerIrManager</code></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-emerald-400 mt-0.5 shrink-0"></i>
+                            <span>Built-in Auto-Match Wizard to test and pair remote protocols quickly</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-emerald-400 mt-0.5 shrink-0"></i>
+                            <span>Offline-first local storage with optional one-time Lifetime Pro upgrade</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3">
+                    <a href="../privacy/ac-remote.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-anime-cyan text-xs font-semibold transition">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <span class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-400 text-xs font-medium cursor-default" title="Google Play listing link will be added once published">
+                        <i class="fab fa-google-play"></i>
+                        <span>Google Play (Coming Soon)</span>
+                    </span>
+                </div>
+            </article>
+
+            <!-- App 2: Split Buddy -->
+            <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                        <div class="w-14 h-14 rounded-2xl bg-pink-500/15 text-anime-pink border border-pink-500/30 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30 inline-flex items-center gap-1.5">
+                            <i class="fas fa-flask text-[10px]"></i>
+                            <span>Android &middot; In Development</span>
+                        </span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-white mb-1">Split Buddy</h2>
+                    <p class="text-xs font-mono text-slate-400 mb-4">Expense Splitting &amp; Receipt Tracker</p>
+
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-pink-300 border border-slate-700">Android</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">Cloud Sync</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-800/90 text-slate-200 border border-slate-700">Receipt Scan</span>
+                    </div>
+
+                    <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                        A group expense splitting app designed to make shared bills simple and transparent, featuring user accounts, cross-device cloud sync for groups and balances, camera/gallery receipt capture, and summary exports.
+                    </p>
+
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-anime-pink mt-0.5 shrink-0"></i>
+                            <span>Account sign-in and cloud sync for shared group expenses</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-anime-pink mt-0.5 shrink-0"></i>
+                            <span>Camera and photo library access only when scanning or attaching receipts</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-check-circle text-anime-pink mt-0.5 shrink-0"></i>
+                            <span>Self-service account and cloud data deletion instructions available</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3">
+                    <a href="../privacy/split-buddy.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 text-anime-pink text-xs font-semibold transition">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Privacy Policy</span>
+                    </a>
+                    <a href="../privacy/split-buddy.html#account-deletion" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium transition">
+                        <i class="fas fa-user-xmark text-anime-pink"></i>
+                        <span>Account Deletion</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Privacy Hub & Contact Panel -->
+        <section class="mt-10 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-anime-cyan border border-sky-500/30 flex items-center justify-center shrink-0">
+                    <i class="fas fa-file-shield"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-white">Privacy &amp; Developer Support</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        View the full directory of Google Play privacy policies or reach out directly for support and data requests.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="../privacy/index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-100 text-xs font-semibold transition">
+                    <i class="fas fa-shield-halved text-anime-cyan"></i>
+                    <span>All App Privacy Policies</span>
+                </a>
+                <a href="mailto:miloice610@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-anime-cyan text-xs font-semibold transition">
+                    <i class="fas fa-envelope"></i>
+                    <span>miloice610@gmail.com</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-800/80 bg-slate-950/80">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+            <span>&copy; 2026 Jason Ng (xXMiloIceXx). All rights reserved.</span>
+            <div class="flex items-center gap-4">
+                <a href="../privacy/index.html" class="hover:text-anime-cyan transition">Privacy Policies</a>
+                <a href="mailto:miloice610@gmail.com" class="hover:text-anime-cyan transition">miloice610@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
